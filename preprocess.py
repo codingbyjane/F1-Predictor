@@ -150,7 +150,7 @@ today = pd.Timestamp(datetime.now(timezone.utc)).date()
 
 history_df = raw_szn_results_df.loc[(raw_szn_results_df['raceDate'] < target_date)].copy() # Filter the raw seasonal results dataframe to include only historical data preceding the target race date and store its copy in a corresponding variable
 
-
+# Data cleaning and validation by making sure the positions and points are numerical values, raise an error if the values are non-numeric or pandas can't convert them into the numeric format
 history_df['position'] = pd.to_numeric(history_df['position'], errors='raise')
 history_df['points'] = pd.to_numeric(history_df['points'], errors='raise')
 
