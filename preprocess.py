@@ -154,7 +154,8 @@ history_df = raw_szn_results_df.loc[(raw_szn_results_df['raceDate'] < target_dat
 history_df['position'] = pd.to_numeric(history_df['position'], errors='raise')
 history_df['points'] = pd.to_numeric(history_df['points'], errors='raise')
 
-history_df = history_df.sort_values(['raceDate', 'season', 'round', 'position'])
+# Sorts the rows according to four columns, define the sorting order. Sorting in ascending rder by default
+history_df = history_df.sort_values(['raceDate', 'season', 'round', 'position']) # Sort races chronologically; if dates are equal, sort by season; if the first two values are equal, sort by round; within a race, sort drivers by finishing position
 
 # Check if there are any duplicated driver results found. Pandas .duplicated() returns a boolean series indicating whether each row is a duplicate of a previous row based on the specified subset of columns. The .any() method checks if any of the values in the boolean series are True, indicating that there are duplicates present. If duplicates are found, an AssertionError is raised.
 assert not history_df.duplicated(['season', 'round', 'driverId']).any(), "Duplicate driver results found for the same race. Check the data for inconsistencies."
