@@ -22,3 +22,6 @@ circuits = defaultdict(lambda: deque(maxlen=5))
 
 def average(records, column):
     return float(np.mean([row[column] for row in records])) if records else np.nan
+
+def features(driver, team, circuit):
+    d, t, c = drivers[driver], teams[team], circuits[(driver, circuit)]
