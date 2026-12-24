@@ -124,7 +124,7 @@ target_race = austin.iloc[0] # Get the first row of the matched dataframe (there
 # Target race date inspection
 print(f"Target race date: {target_race['raceDate']}")
 print(f"Type of the target race date: {type(target_race['raceDate'])}")
-print(f"Inspect of the target race date value is a Pandas Timestamp object: {target_race['raceDate'].tz}\n")
+print(f"Verify if the Timestamp is timezone-naive. Timezone attached: {target_race['raceDate'].tz}\n")
 
 target_date = pd.Timestamp(target_race['raceDate'].tz_localize(None)).normalize() # assign the target date to a corresponding variable and the race date to a timezone-naive timestamp and normalize it to midnight
 
