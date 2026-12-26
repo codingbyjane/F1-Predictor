@@ -150,8 +150,9 @@ today = pd.Timestamp(datetime.now(timezone.utc)).date()
 
 history_df = raw_szn_results_df.loc[(raw_szn_results_df['raceDate'] < target_date)].copy() # Filter the raw seasonal results dataframe to include only historical data preceding the target race date and store its copy in a corresponding variable
 
+
 # Data cleaning and validation by making sure the positions and points are numerical values, raise an error if the values are non-numeric or pandas can't convert them into the numeric format
-history_df['position'] = pd.to_numeric(history_df['position'], errors='raise')
+history_df['position'] = pd.to_numeric(history_df['position'], errors='raise') # raise an error if the value cannot be converted to numeric (integer/float)
 history_df['points'] = pd.to_numeric(history_df['points'], errors='raise')
 
 # Sorts the rows according to four columns, define the sorting order. Sorting in ascending rder by default
@@ -162,7 +163,8 @@ assert not history_df.duplicated(['season', 'round', 'driverId']).any(), "Duplic
 
 # Aggregate the number of entrants and winners for each race in the historical data
 race_checks = history_df.groupby(['season', 'round']).agg(
-    entrants=('driverId', 'size'), winners=('position', lambda x: x.eq(1).sum())
+    entrants=('driverId', 'size'), # 'entrants' is the new column created by applying the 'size' function to the source data column 'driverId'
+    winners=('position', lambda x: x.eq(1).sum()) # 'winners' is the new column created by applying the lambda funciton to the source data column 'position'
 )
 
 # Check if any races have fewer than 18 entrants. The .ge() method checks if each value in the 'entrants' column is greater than or equal to 18, and the .all() method checks if all values in the resulting boolean series are True. If any race has fewer than 18 entrants, an AssertionError is raised.
