@@ -164,7 +164,7 @@ assert not history_df.duplicated(['season', 'round', 'driverId']).any(), "Duplic
 # Aggregate the number of entrants and winners for each race in the historical data
 race_checks = history_df.groupby(['season', 'round']).agg(
     entrants=('driverId', 'size'), # 'entrants' is the new column created by applying the 'size' function to the source data column 'driverId'
-    winners=('position', lambda x: x.eq(1).sum()) # 'winners' is the new column created by applying the lambda funciton to the source data column 'position'
+    winners=('position', lambda x: x.eq(1).sum()) # 'winners' is the new column created by applying the lambda funciton to the source data column 'position'. The lambda counts and validates how many records are equal to 1 (the sum of all records equal to 1).
 )
 
 # Check if any races have fewer than 18 entrants. The .ge() method checks if each value in the 'entrants' column is greater than or equal to 18, and the .all() method checks if all values in the resulting boolean series are True. If any race has fewer than 18 entrants, an AssertionError is raised.
@@ -176,7 +176,7 @@ print(f"\nTarget race: {target_race['raceName']} - {target_date.date()}")
 print(f"Latest historical race before the target date: {history_df['raceDate'].max().date()}")
 
 # Access the maximum element in the history_df dataframe through the 'raceDate' label
-latest_race = history_df.loc[history_df['raceDate'].eq(history_df['raceDate'].max())].copy()
+latest_race = history_df.loc[history_df['raceDate'].eq(history_df['raceDate'].max())].copy() # Selects a group of rows with the maximum date, thereby creating a dataframe copy containing the latest race driver results
 race_preview = latest_race.assign(Driver=latest_race.givenName + " " + latest_race.familyName)
 
 display(race_preview[['Driver', 'constructorName', 'position', 'points']].head(5)
