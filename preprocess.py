@@ -62,7 +62,7 @@ def season_results(year):
     print(f"Type of results_page.content: {type(results_page.content)}") # Type of the race-level results data attribute
 
     print(f"Metadata inspection: {results_page.description.head()}")
-    print(f"Length of results_page.content: {len(results_page.content)}")
+    print(f"Length of results_page.content: {len(results_page.content)}\n")
 
     print(f"Type of the first race-level result: {type(results_page.content[0])}")
     print(f"First race-level result inspection: {results_page.content[0].head()}")
@@ -173,14 +173,14 @@ assert race_checks['winners'].eq(1).all(), "Invalid race data. Each race has to 
 assert history_df['season'].max() == target_year, "No current season data found. Check data availability for the target year."
 
 print(f"\nTarget race: {target_race['raceName']} - {target_date.date()}")
-print(f"Latest historical race before the target date: {history_df['raceDate'].max().date()}")
+print(f"Latest historical race before the target date: {history_df['raceDate'].max().date()}\n")
 
 # Access the maximum element in the history_df dataframe through the 'raceDate' label
 latest_race = history_df.loc[history_df['raceDate'].eq(history_df['raceDate'].max())].copy() # Selects a group of rows with the maximum date, thereby creating a dataframe copy containing the latest race driver results
 race_preview = latest_race.assign(Driver=latest_race.givenName + " " + latest_race.familyName)
 
 display(race_preview[['Driver', 'constructorName', 'position', 'points']]
-        .head(5)
+        .head(10)
         .rename(columns={
             'constructorName' : 'Team',
             'position' : 'Finished',
