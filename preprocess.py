@@ -179,7 +179,8 @@ print(f"Latest historical race before the target date: {history_df['raceDate'].m
 latest_race = history_df.loc[history_df['raceDate'].eq(history_df['raceDate'].max())].copy() # Selects a group of rows with the maximum date, thereby creating a dataframe copy containing the latest race driver results
 race_preview = latest_race.assign(Driver=latest_race.givenName + " " + latest_race.familyName)
 
-display(race_preview[['Driver', 'constructorName', 'position', 'points']].head(5)
+display(race_preview[['Driver', 'constructorName', 'position', 'points']]
+        .head(5)
         .rename(columns={
             'constructorName' : 'Team',
             'position' : 'Finished',
