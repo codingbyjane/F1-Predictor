@@ -2,6 +2,8 @@ from collections import defaultdict, deque
 
 import numpy as np
 
+from preprocess import history_df
+
 # Define the features for the model
 FEATURES = [
     'driver_finish_5',
@@ -27,7 +29,7 @@ def average(records, column):
 def features(driver, team, circuit):
     d, t, c = driver_history[driver], teams_history[team], circuit_history[(driver, circuit)]
 
-    return dict(zip(FEATURES),
+    return dict(zip(FEATURES,
                 [average(d, 'finish'),
                  average(d, 'points'),
                  average(d, 'win'),
@@ -37,4 +39,20 @@ def features(driver, team, circuit):
                  average(c, 'finish'),
                  average(c, 'win'),
                  len(d)
-                 ])
+                 ]))
+
+rows = []
+
+for (season, round), race in history_df.groupby(['season', 'round'], sort=True):
+
+    for _, r in race.iterrows():
+        rows.append({**features(r.driverId, r.constructorId, r.circuitId), 
+                    'season' : int(season),
+                    'round' : int(round),
+                    'race_id' : f'{season} - {round}',
+                    'raceName' : r.raceName,
+                    'circuitId' : r.circuitId,
+                    'driverId' : r.driverId,
+                    'driver' : f'{r.giverName} {r.familyName}',
+                    'won' : int(r.position == 1)
+                    })
