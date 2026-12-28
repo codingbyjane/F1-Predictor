@@ -20,8 +20,9 @@ driver_history = defaultdict(lambda: deque(maxlen=5))
 teams_history = defaultdict(lambda: deque(maxlen=5))
 circuit_history = defaultdict(lambda: deque(maxlen=5))
 
+# input args: some historical record (in this case the defaultdict containing the deques), a specific field across which an arithmetic mean will be calculated
 def average(records, column):
-    return float(np.mean([row[column] for row in records])) if records else np.nan
+    return float(np.mean([row[column] for row in records])) if records else np.nan # calculate an average across a defined column, if no data is available, return a NaN value
 
 def features(driver, team, circuit):
     d, t, c = driver_history[driver], teams_history[team], circuit_history[(driver, circuit)]
