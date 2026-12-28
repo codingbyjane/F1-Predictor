@@ -15,13 +15,13 @@ FEATURES = [
     'driver_history_count'
 ]
 
-# Define dictionaries to store recent history for drivers, teams, and circuits. defaultdict automatically creates a value for a new key
-drivers = defaultdict(lambda: deque(maxlen=5))
-teams = defaultdict(lambda: deque(maxlen=5))
-circuits = defaultdict(lambda: deque(maxlen=5))
+# Define dictionaries to store recent history for drivers, teams, and circuits. defaultdict automatically creates a value for a new key, which in this case is a deque holding maximum 5 historical items
+driver_history = defaultdict(lambda: deque(maxlen=5))
+teams_history = defaultdict(lambda: deque(maxlen=5))
+circuit_history = defaultdict(lambda: deque(maxlen=5))
 
 def average(records, column):
     return float(np.mean([row[column] for row in records])) if records else np.nan
 
 def features(driver, team, circuit):
-    d, t, c = drivers[driver], teams[team], circuits[(driver, circuit)]
+    d, t, c = driver_history[driver], teams_history[team], circuit_history[(driver, circuit)]
