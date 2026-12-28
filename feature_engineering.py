@@ -25,3 +25,15 @@ def average(records, column):
 
 def features(driver, team, circuit):
     d, t, c = driver_history[driver], teams_history[team], circuit_history[(driver, circuit)]
+
+    return dict(zip(FEATURES),
+                [average(d, 'finish'),
+                 average(d, 'points'),
+                 average(d, 'win'),
+                 average(d, 'podium'),
+                 average(t, 'points'),
+                 average(t, 'win'),
+                 average(c, 'finish'),
+                 average(c, 'win'),
+                 len(d)
+                 ])
