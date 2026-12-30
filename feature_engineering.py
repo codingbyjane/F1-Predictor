@@ -48,7 +48,7 @@ print(f'Columns in history_df: {history_df.columns.tolist()}')
 # loop through the historical dataset groups (race_df dataframes which are the output of the groupby object) sorted by season and round
 for (season, round), race_df in history_df.groupby(['season', 'round'], sort=True): # sort=True specifies that the groups (values / race_dfs) should be sorted in the order of the keys (first by season and rthen by round)
 
-    for _, r in race_df.iterrows():
+    for _, r in race_df.iterrows(): # ignore the unpacked row index value _
         rows.append({**features(r.driverId, r.constructorId, r.circuitId), 
                     'season' : int(season),
                     'round' : int(round),
