@@ -30,7 +30,7 @@ def features(driver, team, circuit):
     d, t, c = driver_history[driver], teams_history[team], circuit_history[(driver, circuit)]
 
     return dict(zip(FEATURES,
-                [average(d, 'finish'),
+                [average(d, 'finish'), # calculate the average finish position in the last 5 races for this driver by passing the deque 'd' and the 'finish' column to the mean calculating function
                  average(d, 'points'),
                  average(d, 'win'),
                  average(d, 'podium'),
@@ -41,11 +41,14 @@ def features(driver, team, circuit):
                  len(d)
                  ]))
 
-rows = []
+rows = [] # define a list to store feature dictionaries per driver, team, and circuit combination for each race in the historical dataset
 
-for (season, round), race in history_df.groupby(['season', 'round'], sort=True):
+print(f'Columns in history_df: {history_df.columns.tolist()}')
 
-    for _, r in race.iterrows():
+# loop through the historical dataset groups (race_df dataframes which are the output of the groupby object) sorted by season and round
+for (season, round), race_df in history_df.groupby(['season', 'round'], sort=True): # sort=True specifies that the groups (values / race_dfs) should be sorted in the order of the keys (first by season and rthen by round)
+
+    for _, r in race_df.iterrows():
         rows.append({**features(r.driverId, r.constructorId, r.circuitId), 
                     'season' : int(season),
                     'round' : int(round),
@@ -53,6 +56,6 @@ for (season, round), race in history_df.groupby(['season', 'round'], sort=True):
                     'raceName' : r.raceName,
                     'circuitId' : r.circuitId,
                     'driverId' : r.driverId,
-                    'driver' : f'{r.giverName} {r.familyName}',
+                    'driver' : f'{r.givenName} {r.familyName}',
                     'won' : int(r.position == 1)
                     })
